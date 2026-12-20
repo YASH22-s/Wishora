@@ -1,0 +1,82 @@
+export type Layout='center'|'split'|'bold'|'frame'
+export interface Template{id:string;name:string;occ:string;title:string;bg:string;color:string;font:string;layout:Layout;deco:string;snow?:boolean}
+export interface CardData{tid:string;from:string;to:string;msg:string;font?:string;color?:string;layout?:Layout}
+export const FONTS=['Playfair Display','Great Vibes','Pacifico','Poppins','Cormorant Garamond','Caveat']
+export const LAYOUTS:Layout[]=['center','frame','split','bold']
+export const DEFMSG='Wishing you joy, warmth and everything you love today and always.'
+// Add a new occasion by appending one row here and templates with the same slug below.
+export const OCCASIONS:[string,string,string,string][]=[
+['christmas','Christmas','🎄','Festive cards full of snow, lights and warmth.'],['new-year','New Year','🎆','Ring in the year with gold, sparkle and cheer.'],
+['birthday','Birthday','🎂','Celebrate another trip around the sun.'],['wedding','Wedding','💍','Elegant wishes for a lifetime together.'],
+['anniversary','Anniversary','💞','Mark the years you have built together.'],['valentines-day','Valentine\'s Day','❤️','Say it with roses and romance.'],
+['friendship','Friendship','🤝','For the people who make life better.'],['thank-you','Thank You','🌻','Show real gratitude, beautifully.'],
+['congratulations','Congratulations','🏆','Cheer on every win, big or small.'],['graduation','Graduation','🎓','Honour the hard work and new beginnings.'],
+['baby-shower','Baby Shower','🍼','Welcome the little one with love.'],['invitations','Invitations','💌','Invite guests in style.'],
+['diwali','Diwali','🪔','Light up the festival of lights.'],['eid','Eid','🌙','Warm Eid Mubarak greetings.'],['holi','Holi','🎨','Splash colour on the festival of colours.'],
+['mothers-day','Mother\'s Day','💐','Thank the heart of the family.'],['fathers-day','Father\'s Day','👔','Cheer the dads who show up.'],['other','Other Festivals','🎊','Any celebration, anywhere in the world.']]
+const T=(id:string,name:string,occ:string,title:string,c1:string,c2:string,color:string,font:string,layout:Layout,deco:string,snow=false):Template=>({id,name,occ,title,bg:`linear-gradient(160deg,${c1},${c2})`,color,font,layout,deco,snow})
+export const TEMPLATES:Template[]=[
+T('xmas-snow','Snowy Night','christmas','Merry Christmas','#0b2a4a','#1d5c7a','#ffffff','Great Vibes','center','🎄❄️⭐🎁',true),
+T('xmas-cozy','Cozy Cabin','christmas','Happy Holidays','#7a1020','#b3202f','#fff4d6','Playfair Display','frame','🎅🔔🍪🕯️'),
+T('xmas-bold','Merry & Bright','christmas','Merry & Bright','#0f5132','#198754','#ffffff','Pacifico','bold','🎄🎁✨⭐'),
+T('ny-gold','Midnight Gold','new-year','Happy New Year','#0a0a1f','#1f1147','#f5d77a','Cormorant Garamond','center','🥂✨🎆🎇'),
+T('ny-party','Countdown Party','new-year','Cheers to the New Year','#ff3d81','#7b2ff7','#ffffff','Poppins','bold','🎉🍾🎊✨'),
+T('bday-pop','Confetti Pop','birthday','Happy Birthday','#ffe27a','#ff8fab','#3b0a45','Pacifico','center','🎂🎈🎉🎁'),
+T('bday-garden','Garden Party','birthday','Happy Birthday','#e8f7e4','#fff3d6','#2f5d3a','Caveat','frame','🌸🌼🦋🍰'),
+T('bday-wish','Make a Wish','birthday','Make a Wish','#2b5876','#4e4376','#ffffff','Poppins','split','🎂🎈🕯️🎁'),
+T('wed-ivory','Ivory Vows','wedding','Happily Ever After','#fffaf0','#f4e4d4','#7a5a3a','Great Vibes','frame','💍🌿🕊️🤍'),
+T('inv-modern','Modern Invite','invitations','You\'re Invited','#f1f5f9','#dbeafe','#1e293b','Poppins','bold','💌📅✨🎈'),
+T('inv-elegant','Evening Soirée','invitations','Join Us','#1c1917','#44403c','#e7c27d','Cormorant Garamond','split','🥂🕯️✨💫'),
+T('diwali-glow','Festival of Lights','diwali','Happy Diwali','#3a0a5e','#c2410c','#ffe08a','Playfair Display','center','🪔✨🎆🪔'),
+T('eid-moon','Crescent Night','eid','Eid Mubarak','#052e2b','#0f766e','#f8e7a8','Great Vibes','frame','🌙⭐🕌✨'),
+T('val-rose','Rose Letter','valentines-day','Be Mine','#ffd1dc','#ff6b8b','#5c0a2a','Great Vibes','center','❤️🌹💌💕'),
+T('thx-paper','Paper Sunflower','thank-you','Thank You','#fdf6ec','#f3e1c7','#5a3e2b','Caveat','bold','🌻🍃💛🌿'),
+T('cong-burst','Golden Burst','congratulations','Congratulations','#fef08a','#fb923c','#3a1d00','Poppins','split','🏆🎉⭐👏'),
+T('holi-color','Colour Splash','holi','Happy Holi','#ff4ecd','#ffd23f','#2a0a3a','Pacifico','bold','🎨🌈💦✨'),
+T('grad-navy','Cap & Gown','graduation','Congrats, Graduate','#0b1d3a','#1e3a8a','#fbd34d','Playfair Display','center','🎓📜⭐🎉'),
+T('baby-cloud','Soft Clouds','baby-shower','Baby Shower','#e0f2fe','#fce7f3','#475569','Caveat','frame','🍼🧸☁️⭐'),
+T('friend-sun','Best Buds','friendship','Friends Forever','#a7f3d0','#93c5fd','#064e3b','Pacifico','center','🤝🌈💛✨'),
+T('mom-bloom','Bloom','mothers-day','Happy Mother\'s Day','#ffe4e6','#fbcfe8','#831843','Great Vibes','frame','💐🌷🌸💖'),
+T('dad-classic','Classic Dad','fathers-day','Happy Father\'s Day','#1e3a5f','#334155','#f1f5f9','Poppins','bold','👔🎣⛳🏆'),
+T('anniv-wine','Deep Wine','anniversary','Happy Anniversary','#4a0d2e','#9d174d','#fde68a','Cormorant Garamond','split','🥂💞🌹✨'),
+T('other-warm','Warm Wishes','other','Warm Wishes','#ede9fe','#fae8ff','#4c1d95','Playfair Display','center','🎊🌟🌈🎈'),
+T('xmas-gold','Golden Noel','christmas','Joyeux Noël','#14213d','#000000','#fca311','Cormorant Garamond','frame','🔔⭐🎄✨'),
+T('xmas-santa',"Santa's Sleigh",'christmas','Ho Ho Ho!','#c1121f','#780000','#ffffff','Pacifico','split','🎅🦌🎁🍪'),
+T('bday-neon','Neon Night','birthday',"It's Your Day",'#0f0c29','#302b63','#ff9de2','Poppins','bold','🎉🪩✨🎂'),
+T('bday-kids','Balloon Fun','birthday','Happy Birthday','#bde0fe','#ffafcc','#3a0ca3','Pacifico','center','🎈🧁🎁🦄'),
+T('wed-blush','Blush Roses','wedding','Save the Date','#ffe5ec','#fff0f3','#9d174d','Great Vibes','center','🌹🤍💐🕊️'),
+T('wed-night','Starry Vows','wedding','Just Married','#0b132b','#1c2541','#f0d9a0','Cormorant Garamond','frame','💍✨🌙🥂'),
+T('val-night','Love Notes','valentines-day','Forever Yours','#240046','#9d0208','#ffd6e0','Playfair Display','split','💘🌹💌❤️'),
+T('thx-ocean','Ocean Thanks','thank-you','Thanks a Million','#caf0f8','#90e0ef','#023e8a','Poppins','center','🌊🐚💙🌴'),
+T('grad-gold','Class of Gold','graduation','Well Done, Grad','#1b1b1b','#3d3d3d','#ffd166','Playfair Display','bold','🎓🏅✨📚'),
+T('eid-lantern','Golden Lantern','eid','Eid Mubarak','#1a1a40','#270082','#ffd700','Playfair Display','split','🏮🌙⭐✨'),
+T('diwali-rangoli','Rangoli Bright','diwali','Shubh Deepavali','#ff9e00','#ff4d6d','#3a0a3a','Pacifico','center','🪔🌼✨🎇'),
+T('holi-gulal','Gulal Sky','holi','Holi Hai!','#7209b7','#f72585','#fff3b0','Poppins','split','🎨💜🌈💦'),
+T('ny-midnight','Midnight Kiss','new-year','Hello New Year','#0d1b2a','#415a77','#e0e1dd','Great Vibes','center','🕛🥂🎆✨'),
+T('cong-star','Shining Star','congratulations','You Did It!','#3a0ca3','#7209b7','#fff3b0','Pacifico','center','🌟🎉👏🏆'),
+T('anniv-gold','Golden Years','anniversary','Together Forever','#fff3c4','#ffe08a','#6b4423','Great Vibes','frame','💛🥂💍✨'),
+T('friend-squad','Squad Goals','friendship','Best Friends','#ff7eb3','#ff758c','#ffffff','Poppins','bold','👯✨💖🎶'),
+T('baby-star','Little Star','baby-shower','Welcome Baby','#fff1c9','#ffd6a5','#6b4423','Pacifico','center','⭐🍼🧸🌙'),
+T('mom-garden','Garden of Love','mothers-day','Love You, Mom','#d8f3dc','#b7e4c7','#1b4332','Caveat','frame','🌷🌿🦋💚'),
+T('dad-hero','My Hero','fathers-day','Thanks, Dad','#0d1b2a','#1b263b','#ffb703','Pacifico','split','🦸🔧⚽🏆'),
+T('other-lights','Festival Lights','other','Happy Festival','#ff6a4d','#7b2ff7','#fff8ef','Playfair Display','bold','🎇🪁🎊🏮')]
+
+export const WISHES:Record<string,string>={
+christmas:`Merry Christmas! May your home be full of warmth, laughter and love.|Wishing you peace, joy and a very cozy Christmas.|Hope Santa brings everything on your list and more!`,
+'new-year':`Happy New Year! May every day ahead bring you something to smile about.|Cheers to new beginnings and bigger dreams.|Wishing you health, happiness and success this year.`,
+birthday:`Happy Birthday! May your day be as wonderful as you are.|Another year older, another year brighter. Enjoy every moment!|Wishing you cake, laughter and all the things you love.`,
+wedding:`Congratulations on your wedding! Wishing you a lifetime of love and laughter.|May your marriage be filled with happiness and togetherness.|Here is to love, today and always.`,
+anniversary:`Happy Anniversary! Thank you for being my favourite person.|Every year with you is better than the last.|Cheers to the love that keeps growing stronger.`,
+'valentines-day':`Happy Valentines Day! You make every day feel special.|You are my favourite hello and my hardest goodbye.|Sending you all my love today and always.`,
+friendship:`Thank you for being the friend everyone wishes they had.|Life is better with you in it. Never change!|Here is to many more adventures together.`,
+'thank-you':`Thank you so much. Your kindness truly made a difference.|I am so grateful to have you in my life.|Thanks a million for everything you do.`,
+congratulations:`Congratulations! You worked hard and you deserve every bit of this success.|So proud of you. Keep shining!|Well done! This is just the beginning.`,
+graduation:`Congratulations, graduate! The future is yours to shape.|Your hard work paid off. So proud of you!|Wishing you success in every step ahead.`,
+'baby-shower':`Congratulations on your little one! Wishing your family endless joy.|A new baby, a new adventure. Best wishes to you all.|Cannot wait to meet the newest member of the family.`,
+invitations:`Please join us for a celebration. We would love to have you there!|You are invited! Come share a special day with us.|Save the date and bring your biggest smile.`,
+diwali:`Happy Diwali! May the festival of lights fill your life with joy and prosperity.|Wishing you and your family a bright and blessed Diwali.|May the lamps of Diwali light up every corner of your life.`,
+eid:`Eid Mubarak! May your home be filled with peace, love and blessings.|Wishing you and your family a joyful Eid.|May your prayers be answered and your days filled with happiness.`,
+holi:`Happy Holi! May your life be as colourful as the festival.|Wishing you joy, laughter and all the colours of happiness.|Let us celebrate love and colour together. Happy Holi!`,
+'mothers-day':`Happy Mothers Day! Thank you for all your love and sacrifice.|Mom, you are my first friend and my forever hero.|Thank you for always believing in me.`,
+'fathers-day':`Happy Fathers Day! Thank you for being my strength.|Dad, you taught me everything that matters. Love you!|To the best dad in the world, thank you for everything.`,
+other:`Wishing you joy and happiness on this special day.|May this celebration bring you peace and togetherness.|Warm wishes to you and your loved ones.`}

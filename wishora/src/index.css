@@ -1,0 +1,7 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{font-family:Outfit,sans-serif;background:#fff8ef;color:#1f1633}
+:focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
+.flake{position:absolute;top:-30px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(860px) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.flake{animation:none;top:20%}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.confetti i{position:absolute;top:-14px;width:10px;height:14px;animation:cf linear forwards}@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}@media (prefers-reduced-motion:reduce){.confetti{display:none}}
